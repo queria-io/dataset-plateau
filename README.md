@@ -8,15 +8,15 @@
 
 国土交通省と各地方公共団体が [G空間情報センター](https://www.geospatial.jp/ckan/dataset/plateau) で公開している「3D都市モデル（Project PLATEAU）」を加工しています。市区町村ごとの zip に、3 次メッシュごとの CityGML が入っています。
 
-- [PLATEAU のサイトポリシー](https://www.mlit.go.jp/plateau/site-policy/)にしたがって、使うときは出典と、加工したものであることを明記してください。市区町村ごとのデータセットのページ URL は `bldg.source` の `page_url` にあります
+- [PLATEAU のサイトポリシー](https://www.mlit.go.jp/plateau/site-policy/)にしたがって、使うときは出典と、加工したものであることを明記してください。市区町村ごとのデータセットのページ URL は `buildings.source_files` の `page_url` にあります
 
 ## テーブル
 
 | テーブル | 内容 |
 | --- | --- |
-| `bldg.building` | 1 行が 1 棟。外形（LOD0）、計測高さ、階数、用途、構造、建築年、延べ面積、住所（町丁目まで）。代表点の小地域コード・町字 ID・3 次メッシュコード |
-| `bldg.building_risk` | 1 行が 1 棟の 1 想定。洪水・津波・高潮・内水の浸水深とランク、土砂災害警戒区域 |
-| `bldg.source` | 取り込んだ市区町村のデータ。年度・製品仕様書のバージョン・出典のページ URL |
+| `buildings.buildings` | 1 行が 1 棟。外形（LOD0）、計測高さ、階数、用途、構造、建築年、延べ面積、住所（町丁目まで）。代表点の小地域コード・町字 ID・3 次メッシュコード |
+| `buildings.building_risks` | 1 行が 1 棟の 1 想定。洪水・津波・高潮・内水の浸水深とランク、土砂災害警戒区域 |
+| `buildings.source_files` | 取り込んだ市区町村のデータ。年度・製品仕様書のバージョン・出典のページ URL |
 
 ## 使い方
 
@@ -24,25 +24,25 @@
 
 ```sql
 SELECT b.usage, count(DISTINCT b.gml_id) AS buildings
-FROM plateau.bldg.building b
-JOIN plateau.bldg.building_risk r USING (gml_id)
+FROM plateau.buildings.buildings b
+JOIN plateau.buildings.building_risks r USING (gml_id)
 WHERE b.city_code = '13212'
   AND r.hazard = '洪水' AND r.scale LIKE 'L2%' AND r.depth >= 0.5
 GROUP BY b.usage
 ORDER BY buildings DESC;
 ```
 
-外形を `measured_height` で押し出すと LOD1 の立体になります。屋根の形（LOD2）は持ちません。`gml_id` は PLATEAU が配る 3D Tiles・MVT の地物と同じ値で、PLATEAU の表示用データと結合できます。
+外形を `measured_height_m` で押し出すと LOD1 の立体になります。屋根の形（LOD2）は持ちません。`gml_id` は PLATEAU が配る 3D Tiles・MVT の地物と同じ値で、PLATEAU の表示用データと結合できます。
 
 ## 収録範囲の注意
 
-- PLATEAU が整備した市区町村（2026 年 11 月時点で 305）だけを収録しています。年度は市区町村ごとに違い（2020〜2025 年度）、`bldg.source` に市区町村ごとの年度があります
+- PLATEAU が整備した市区町村（2026 年 11 月時点で 305）だけを収録しています。年度は市区町村ごとに違い（2020〜2025 年度）、`buildings.source_files` に市区町村ごとの年度があります
 - どの項目が入っているかは市区町村によって違います。属性の多くは都市計画基礎調査から来ていて、用途・高さはほぼすべての市区町村にあり、住所・建築年・延べ面積・構造は一部にしかありません
 - 住所は町丁目まで（「東京都日野市旭が丘一丁目」）で、番地は入っていません
 - 原典が不明を表すのに使う値（計測高さ・面積の -9999、階数の 9999、建築年・調査年の 1 など）は NULL にしています
 - 外形は LOD0 の平面の形です。原典に LOD0 がないときは LOD1 の立体の底面を使っています
-- `building_risk` の洪水は、河川（`description`）と想定の規模（`scale`：計画規模・想定最大規模）ごとに 1 行あり、同じ建物に何行も付きます。津波・高潮・内水も想定ごとに 1 行です。土砂災害は、建物が入る区域の種類（`description`：急傾斜地の崩壊など）と区域（`area_type`：警戒区域・特別警戒区域）を持ちます
-- `building_risk` に行がない建物は「浸水しない」とは限りません。その市区町村のデータに想定が載っていないことがあります
+- `building_risks` の洪水は、河川（`description`）と想定の規模（`scale`：計画規模・想定最大規模）ごとに 1 行あり、同じ建物に何行も付きます。津波・高潮・内水も想定ごとに 1 行です。土砂災害は、建物が入る区域の種類（`description`：急傾斜地の崩壊など）と区域（`area_type`：警戒区域・特別警戒区域）を持ちます
+- `building_risks` に行がない建物は「浸水しない」とは限りません。その市区町村のデータに想定が載っていないことがあります
 
 ## 変換方法
 
