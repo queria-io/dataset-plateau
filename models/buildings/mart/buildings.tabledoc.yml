@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 建物
-description: |-
-  PLATEAU の建物です。1 行が 1 棟で、外形（LOD0）と計測高さ・階数・用途などを持ちます。
+title:
+  ja: 建物
+  en: Buildings
+description:
+  ja: |-
+    PLATEAU の建物です。1 行が 1 棟で、外形（LOD0）、計測高さ、階数、用途などを収録しています。
 
-  - どの項目が入っているかは市区町村によって違います。住所・建築年・延べ面積・構造は一部の市区町村にしかありません
-  - 住所は町丁目までで、番地は入っていません
-  - 原典が不明を表す値（高さの -9999 など）は NULL にしています
+    - 収録されている項目は市区町村によって異なります。住所・建築年・延べ面積・構造は、一部の市区町村にしかありません
+    - 住所は町丁目までで、番地は含みません
+    - 原典が不明を表す値（高さの -9999 など）は NULL にしています
+  en: |-
+    Buildings from PLATEAU. Each row is one building, with its outline (LOD0), measured height, number of floors, use, and other attributes.
+
+    - Which fields are filled in varies by municipality. Address, year of construction, total floor area, and structure exist only for some municipalities.
+    - The address goes down to the chome level and does not include the lot number.
+    - Values that the source uses to mean unknown (such as -9999 for height) are stored as NULL.
 primary_key: [gml_id]
 sources: [geospatial-plateau]
 columns:
@@ -51,16 +60,16 @@ columns:
     title: 地下階数
   - name: year_of_construction
     title: 建築年
-    description: 一部の市区町村だけ
+    description: 一部の市区町村にしかありません
   - name: total_floor_area_m2
     title: 延べ面積（m²）
-    description: 一部の市区町村だけ
+    description: 一部の市区町村にしかありません
   - name: footprint_area_m2
     title: 建築面積（m²）
-    description: 原典の建築面積。ないときは屋根の外周の面積
+    description: 原典の建築面積。原典に無いときは屋根の外周の面積
   - name: structure
     title: 構造
-    description: 木造・鉄骨造・鉄筋コンクリート造など。一部の市区町村だけ
+    description: 木造・鉄骨造・鉄筋コンクリート造など。一部の市区町村にしかありません
     dimension: categorical
   - name: fireproof_structure
     title: 耐火構造の種別
@@ -71,7 +80,7 @@ columns:
     description: 属性のもとになった都市計画基礎調査の年
   - name: full_address
     title: 住所
-    description: 町丁目まで。一部の市区町村だけ
+    description: 町丁目まで。一部の市区町村にしかありません
   - name: real_estate_id
     title: 不動産 ID（建物）
     description: 不動産 ID の実証に参加した市区町村だけ
