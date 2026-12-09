@@ -19,7 +19,7 @@ columns:
     title: 市区町村コード（5 桁）
     description: 建物がある市区町村
     entity: city
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     description: city_code に検査数字を付けた 6 桁
     entity: city
@@ -42,7 +42,7 @@ columns:
     title: 詳細用途
     description: 都市計画基礎調査の建物用途（独立住宅など）
     dimension: categorical
-  - name: measured_height
+  - name: measured_height_m
     title: 計測高さ（m）
     description: 地面から建物の最も高い所までの高さ
   - name: storeys_above_ground
@@ -52,10 +52,10 @@ columns:
   - name: year_of_construction
     title: 建築年
     description: 一部の市区町村だけ
-  - name: total_floor_area
+  - name: total_floor_area_m2
     title: 延べ面積（m²）
     description: 一部の市区町村だけ
-  - name: footprint_area
+  - name: footprint_area_m2
     title: 建築面積（m²）
     description: 原典の建築面積。ないときは屋根の外周の面積
   - name: structure
@@ -69,7 +69,7 @@ columns:
   - name: survey_year
     title: 調査年
     description: 属性のもとになった都市計画基礎調査の年
-  - name: address
+  - name: full_address
     title: 住所
     description: 町丁目まで。一部の市区町村だけ
   - name: real_estate_id
@@ -88,16 +88,16 @@ columns:
     title: 小地域コード
     description: 代表点が入る国勢調査の小地域
     entity: small_area
-  - name: machiaza_id
+  - name: street_address_id
     title: 町字 ID
-    description: 代表点が入る町字。lg_code との組で町字を指します
+    description: 代表点が入る町字。local_government_code との組で町字を指します
     entity: town
-  - name: lng
+  - name: longitude
     title: 経度
     description: 外形の上の代表点（ST_PointOnSurface）
-  - name: lat
+  - name: latitude
     title: 緯度
-  - name: mesh3
+  - name: mesh_1km_code
     title: 3 次メッシュコード
     description: 代表点が入る 3 次メッシュ（約 1km 四方）
     entity: mesh
@@ -109,6 +109,6 @@ columns:
     description: この建物を読んだデータの市区町村
   - name: source_year
     title: データの年度
-  - name: file
+  - name: file_name
     title: 原典のファイル
     description: CityGML のファイル名（3 次メッシュごと）
