@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 取り込んだ市区町村のデータ
-description: |-
-  取り込んだ PLATEAU の市区町村ごとのデータです。1 行が 1 市区町村で、出典のページ URL・データの年度・製品仕様書のバージョンを持ちます。
+title:
+  ja: 取り込んだ市区町村のデータ
+  en: Imported municipality data
+description:
+  ja: |-
+    取り込んだ PLATEAU の市区町村ごとのデータの一覧です。1 行が 1 市区町村で、出典のページ URL、データの年度、製品仕様書のバージョンを収録しています。
+  en: |-
+    List of the PLATEAU data imported for each municipality. Each row is one municipality, with the URL of the source page, the fiscal year of the data, and the version of the product specification.
 primary_key: [city_code]
 sources: [geospatial-plateau]
 columns:

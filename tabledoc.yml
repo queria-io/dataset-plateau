@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: plateau
-title: PLATEAU 3D 都市モデルの建物
-description: |-
-  国土交通省の PLATEAU（3D 都市モデル）の建物です。PLATEAU が整備した市区町村の建物を 1 棟ずつ、外形・高さ・階数・用途と、浸水深などの災害リスクとともに収録しています。
+title:
+  ja: PLATEAU 3D 都市モデルの建物
+  en: PLATEAU 3D City Model Buildings
+description:
+  ja: |-
+    国土交通省の PLATEAU（3D 都市モデル）の建物です。PLATEAU が整備した市区町村の建物を 1 棟ずつ、外形・高さ・階数・用途と、浸水深などの災害リスクとともに収録しています。
 
-  出典：「3D都市モデル（Project PLATEAU）」（国土交通省、各地方公共団体）。市区町村ごとのページ URL は buildings.source_files にあります。Queria が加工したものです。
+    出典：「3D都市モデル（Project PLATEAU）」（国土交通省、各地方公共団体）。市区町村ごとのページ URL は buildings.source_files にあります。Queria が加工したものです。
+  en: |-
+    Buildings from PLATEAU (3D city models) of the Ministry of Land, Infrastructure, Transport and Tourism. It holds each building in the municipalities that PLATEAU covers, one by one, with its outline, height, number of floors and use, together with disaster risks such as flood depth.
+
+    Source: "3D City Model (Project PLATEAU)" (Ministry of Land, Infrastructure, Transport and Tourism and each local government). The page URL of each municipality is in buildings.source_files. Processed by Queria.
 image: cover.png
 topics:
   - PLATEAU
