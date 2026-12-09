@@ -1,5 +1,5 @@
 {# 建物の代表点が入る町字。building を作る途中の表で、公開しない。
-   町字の形（japan_address_code の town_shape）は全国で頂点が 3 億あり、1 回で当てると
+   町字の形（japan_address_code の town_shapes）は全国で頂点が 3 億あり、1 回で当てると
    手元のメモリに収まらないので、都道府県ごとに分けて足す（post_hook）。 #}
 
 {%- set hooks = [] -%}
