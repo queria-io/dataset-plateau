@@ -23,7 +23,7 @@ def published() -> dict[str, str]:
     c = duckdb.connect(config={"custom_user_agent": os.environ.get("QUERIA_USER_AGENT", "queria-build/check")})
     c.execute("INSTALL ducklake; LOAD ducklake; INSTALL httpfs; LOAD httpfs")
     c.execute(f"ATTACH '{PUBLISHED}' AS plateau (READ_ONLY)")
-    return dict(c.execute("SELECT city_code, file FROM plateau.bldg.source").fetchall())
+    return dict(c.execute("SELECT city_code, file_name FROM plateau.buildings.source_files").fetchall())
 
 
 def upstream() -> dict[str, dict]:

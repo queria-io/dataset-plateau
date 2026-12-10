@@ -1,19 +1,27 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 建物の災害リスク
-description: |-
-  建物ごとの浸水深と土砂災害警戒区域です。1 行が 1 棟の 1 想定で、gml_id で building と結合します。
+title:
+  ja: 建物の災害リスク
+  en: Building disaster risks
+description:
+  ja: |-
+    建物ごとの浸水深と土砂災害警戒区域です。1 行が 1 棟の 1 想定で、gml_id で buildings と結合できます。
 
-  - 洪水は河川と想定の規模ごとに 1 行あり、同じ建物に何行も付きます
-  - 行がない建物は「浸水しない」とは限りません。想定が載っていない市区町村があります
+    - 洪水は河川と想定の規模ごとに 1 行あり、同じ建物に複数の行が付きます
+    - 行がない建物が「浸水しない」とは限りません。想定が載っていない市区町村があります
+  en: |-
+    Flood depth and sediment disaster warning zones for each building. Each row is one building under one scenario, and it joins to buildings by gml_id.
+
+    - For floods there is one row per river and scenario scale, so one building can have several rows.
+    - A building without a row is not necessarily safe from flooding, because some municipalities have no published scenarios.
 sources: [geospatial-plateau]
 columns:
   - name: gml_id
     title: 建物の GML ID
-    description: building の gml_id
+    description: buildings の gml_id
   - name: city_code
     title: 市区町村コード（5 桁）
     entity: city
-  - name: lg_code
+  - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: hazard
@@ -40,9 +48,9 @@ columns:
   - name: rank_org
     title: 浸水ランク（独自区分）
     description: 都道府県が独自の区分で作ったときの浸水ランク
-  - name: depth
+  - name: depth_m
     title: 浸水深（m）
-  - name: duration
+  - name: duration_hours
     title: 浸水継続時間（時間）
   - name: area_type
     title: 土砂災害の区域

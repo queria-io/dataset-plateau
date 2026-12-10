@@ -2,5 +2,5 @@
    building_town の post_hook の SQL から読むので、ephemeral ではなくメモリの中のビューにする #}
 {{ config(materialized='view', database='memory', schema='main') }}
 
-select machiaza_id, lg_code, geometry
-from japan_address_code.main.town_shape
+select street_address_id, local_government_code, geometry
+from japan_address_code.address.town_shapes

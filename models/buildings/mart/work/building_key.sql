@@ -37,18 +37,18 @@ small_area as (
 ),
 
 town as (
-    select source_city_code, gml_id, machiaza_id, lg_code as town_lg_code from {{ ref('building_town') }}
+    select source_city_code, gml_id, street_address_id, local_government_code as town_local_government_code from {{ ref('building_town') }}
 )
 
 select
     o.source_city_code,
     o.gml_id,
     o.source_year,
-    coalesce(o.city_code, left(t.town_lg_code, 5)) as city_code,
+    coalesce(o.city_code, left(t.town_local_government_code, 5)) as city_code,
     sa.small_area_code,
-    t.machiaza_id,
-    st_x(o.point) as lng,
-    st_y(o.point) as lat
+    t.street_address_id,
+    st_x(o.point) as longitude,
+    st_y(o.point) as latitude
 from own o
 left join small_area sa using (gml_id)
 left join town t using (source_city_code, gml_id)
