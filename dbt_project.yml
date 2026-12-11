@@ -36,6 +36,7 @@ models:
           - "{{ \"CALL plateau.set_option('parquet_row_group_size', 8192, schema => 'buildings')\" if this.database == 'plateau' else '' }}"
         # building を作る途中の表。メモリの中のデータベースに置き、公開しない
         work:
+          +materialized: build_table
           +database: memory
           +schema: main
           +pre-hook: "SET preserve_insertion_order = false"
