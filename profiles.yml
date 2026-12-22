@@ -39,7 +39,13 @@ plateau:
           alias: e_stat
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/japan_address_code/metadata.db"
           alias: japan_address_code
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/japan_address_code/tables/"
+            OVERRIDE_DATA_PATH: true
