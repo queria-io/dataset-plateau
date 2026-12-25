@@ -47,4 +47,6 @@ spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
   - name: buildings
-    title: 建築物
+    title:
+      ja: 建築物
+      en: Buildings
