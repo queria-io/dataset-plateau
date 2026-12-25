@@ -19,105 +19,223 @@ primary_key: [gml_id]
 sources: [geospatial-plateau]
 columns:
   - name: gml_id
-    title: 建物の GML ID
-    description: CityGML の gml:id。PLATEAU の 3D Tiles・MVT の gml_id と同じ
+    title:
+      ja: 建物の GML ID
+      en: Building GML ID
+    description:
+      ja: CityGML の gml:id。PLATEAU の 3D Tiles・MVT の gml_id と同じ
+      en: gml:id of CityGML. Same as gml_id of PLATEAU 3D Tiles and MVT
   - name: building_id
-    title: 建物 ID
-    description: PLATEAU の建物 ID（13212-bldg-17683 など）
+    title:
+      ja: 建物 ID
+      en: Building ID
+    description:
+      ja: PLATEAU の建物 ID（13212-bldg-17683 など）
+      en: PLATEAU building ID (13212-bldg-17683, etc.)
   - name: city_code
-    title: 市区町村コード（5 桁）
-    description: 建物がある市区町村
+    title:
+      ja: 市区町村コード（5 桁）
+      en: Municipality code (5 digits)
+    description:
+      ja: 建物がある市区町村
+      en: Municipality where the building is located
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード
-    description: city_code に検査数字を付けた 6 桁
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
+    description:
+      ja: city_code に検査数字を付けた 6 桁
+      en: '6 digits: city_code with a check digit appended'
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: class
-    title: 建物の種類
-    description: 普通建物・堅ろう建物など
+    title:
+      ja: 建物の種類
+      en: Building type
+    description:
+      ja: 普通建物・堅ろう建物など
+      en: Ordinary buildings, solid buildings, etc.
     dimension: categorical
   - name: usage
-    title: 用途
-    description: 住宅・共同住宅・商業施設・工場など
+    title:
+      ja: 用途
+      en: Use
+    description:
+      ja: 住宅・共同住宅・商業施設・工場など
+      en: Dwellings, apartment buildings, commercial facilities, factories, etc.
     dimension: categorical
   - name: usage_code
-    title: 用途のコード
-    description: 製品仕様書の符号（411 が住宅など）
+    title:
+      ja: 用途のコード
+      en: Use code
+    description:
+      ja: 製品仕様書の符号（411 が住宅など）
+      en: Code of the product specification (411 is houses, etc.)
     dimension: categorical
   - name: detailed_usage
-    title: 詳細用途
-    description: 都市計画基礎調査の建物用途（独立住宅など）
+    title:
+      ja: 詳細用途
+      en: Detailed use
+    description:
+      ja: 都市計画基礎調査の建物用途（独立住宅など）
+      en: Building use in the city planning basic survey (detached houses, etc.)
     dimension: categorical
   - name: measured_height_m
-    title: 計測高さ（m）
-    description: 地面から建物の最も高い所までの高さ
+    title:
+      ja: 計測高さ（m）
+      en: Measurement height (m)
+    description:
+      ja: 地面から建物の最も高い所までの高さ
+      en: Height from the ground to the highest point of the building
   - name: storeys_above_ground
-    title: 地上階数
+    title:
+      ja: 地上階数
+      en: Number of floors above ground
   - name: storeys_below_ground
-    title: 地下階数
+    title:
+      ja: 地下階数
+      en: Number of basement floors
   - name: year_of_construction
-    title: 建築年
-    description: 一部の市区町村にしかありません
+    title:
+      ja: 建築年
+      en: Year of construction
+    description:
+      ja: 一部の市区町村にしかありません
+      en: Available only for some municipalities
   - name: total_floor_area_m2
-    title: 延べ面積（m²）
-    description: 一部の市区町村にしかありません
+    title:
+      ja: 延べ面積（m²）
+      en: Total floor area (m²)
+    description:
+      ja: 一部の市区町村にしかありません
+      en: Available only for some municipalities
   - name: footprint_area_m2
-    title: 建築面積（m²）
-    description: 原典の建築面積。原典に無いときは屋根の外周の面積
+    title:
+      ja: 建築面積（m²）
+      en: Building area (m²)
+    description:
+      ja: 原典の建築面積。原典に無いときは屋根の外周の面積
+      en: Building area in the source. When not in the source, the area of the roof outline
   - name: structure
-    title: 構造
-    description: 木造・鉄骨造・鉄筋コンクリート造など。一部の市区町村にしかありません
+    title:
+      ja: 構造
+      en: Structure
+    description:
+      ja: 木造・鉄骨造・鉄筋コンクリート造など。一部の市区町村にしかありません
+      en: Wooden, steel-frame, reinforced concrete, etc. Exists only for some municipalities
     dimension: categorical
   - name: fireproof_structure
-    title: 耐火構造の種別
-    description: 耐火・準耐火・その他
+    title:
+      ja: 耐火構造の種別
+      en: Type of fire-resistant structure
+    description:
+      ja: 耐火・準耐火・その他
+      en: Fire-resistant, quasi-fire-resistant, other
     dimension: categorical
   - name: survey_year
-    title: 調査年
-    description: 属性のもとになった都市計画基礎調査の年
+    title:
+      ja: 調査年
+      en: Survey year
+    description:
+      ja: 属性のもとになった都市計画基礎調査の年
+      en: Year of the Basic Survey on City Planning that the attributes are based on
   - name: full_address
-    title: 住所
-    description: 町丁目まで。一部の市区町村にしかありません
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: 町丁目まで。一部の市区町村にしかありません
+      en: Down to town and block area. Exists only for some municipalities
   - name: real_estate_id
-    title: 不動産 ID（建物）
-    description: 不動産 ID の実証に参加した市区町村だけ
+    title:
+      ja: 不動産 ID（建物）
+      en: Real estate ID (building)
+    description:
+      ja: 不動産 ID の実証に参加した市区町村だけ
+      en: Only municipalities that participated in the real estate ID demonstration
   - name: land_real_estate_ids
-    title: 不動産 ID（土地）
-    description: 建物が建つ土地の不動産 ID の配列
+    title:
+      ja: 不動産 ID（土地）
+      en: Real estate ID (land)
+    description:
+      ja: 建物が建つ土地の不動産 ID の配列
+      en: Array of real estate IDs of the land the building stands on
   - name: lod
-    title: 詳細度（LOD）
-    description: 原典が持つ最も細かい立体の詳細度（1〜3）
+    title:
+      ja: 詳細度（LOD）
+      en: Level of detail (LOD)
+    description:
+      ja: 原典が持つ最も細かい立体の詳細度（1〜3）
+      en: Finest level of detail of the solid that the source has (1 to 3)
   - name: attributes
-    title: 汎用属性
-    description: 市区町村が独自に追加した属性の名前と値
+    title:
+      ja: 汎用属性
+      en: General-purpose attribute
+    description:
+      ja: 市区町村が独自に追加した属性の名前と値
+      en: Names and values of attributes added independently by municipalities
   - name: small_area_code
-    title: 小地域コード
-    description: 代表点が入る国勢調査の小地域
+    title:
+      ja: 小地域コード
+      en: Small area code
+    description:
+      ja: 代表点が入る国勢調査の小地域
+      en: Population Census small area containing the representative point
     entity: small_area
   - name: street_address_id
-    title: 町字 ID
-    description: 代表点が入る町字。local_government_code との組で町字を指します
+    title:
+      ja: 町字 ID
+      en: Machiaza ID
+    description:
+      ja: 代表点が入る町字。local_government_code との組で町字を指します
+      en: Town or aza (machi-aza) containing the representative point. Identifies the town or aza in combination with local_government_code
     entity: town
   - name: longitude
-    title: 経度
-    description: 外形の上の代表点（ST_PointOnSurface）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 外形の上の代表点（ST_PointOnSurface）
+      en: Representative point on the outline (ST_PointOnSurface)
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: mesh_1km_code
-    title: 3 次メッシュコード
-    description: 代表点が入る 3 次メッシュ（約 1km 四方）
+    title:
+      ja: 3 次メッシュコード
+      en: 3rd-level mesh code
+    description:
+      ja: 代表点が入る 3 次メッシュ（約 1km 四方）
+      en: 3rd-level mesh (about 1 km square) containing the representative point
     entity: mesh
   - name: geometry
-    title: 外形
-    description: LOD0 の平面の形（経緯度 JGD2011）
+    title:
+      ja: 外形
+      en: Outline
+    description:
+      ja: LOD0 の平面の形（経緯度 JGD2011）
+      en: LOD0 planar shape (longitude and latitude JGD2011)
   - name: source_city_code
-    title: 取り込んだデータの市区町村コード
-    description: この建物を読んだデータの市区町村
+    title:
+      ja: 取り込んだデータの市区町村コード
+      en: Municipality code of the imported data
+    description:
+      ja: この建物を読んだデータの市区町村
+      en: Municipality of the data from which this building was read
   - name: source_year
-    title: データの年度
+    title:
+      ja: データの年度
+      en: Data fiscal year
   - name: file_name
-    title: 原典のファイル
-    description: CityGML のファイル名（3 次メッシュごと）
+    title:
+      ja: 原典のファイル
+      en: Source file
+    description:
+      ja: CityGML のファイル名（3 次メッシュごと）
+      en: CityGML file name (per third-level mesh)
