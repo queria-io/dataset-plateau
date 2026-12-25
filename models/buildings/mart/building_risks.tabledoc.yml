@@ -16,43 +16,85 @@ description:
 sources: [geospatial-plateau]
 columns:
   - name: gml_id
-    title: 建物の GML ID
-    description: buildings の gml_id
+    title:
+      ja: 建物の GML ID
+      en: Building GML ID
+    description:
+      ja: buildings の gml_id
+      en: gml_id of buildings
   - name: city_code
-    title: 市区町村コード（5 桁）
+    title:
+      ja: 市区町村コード（5 桁）
+      en: Municipality code (5 digits)
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード
+    title:
+      ja: 全国地方公共団体コード
+      en: Local government code
     entity: city
   - name: hazard
-    title: 災害の種類
-    description: 洪水・津波・高潮・内水・ため池・土砂災害
+    title:
+      ja: 災害の種類
+      en: Disaster type
+    description:
+      ja: 洪水・津波・高潮・内水・ため池・土砂災害
+      en: Flood, tsunami, storm surge, inland flooding, irrigation pond and sediment disaster
     dimension: categorical
   - name: description
-    title: 想定の名前
-    description: 洪水は河川の名前、土砂災害は現象の種類
+    title:
+      ja: 想定の名前
+      en: Assumed scenario name
+    description:
+      ja: 洪水は河川の名前、土砂災害は現象の種類
+      en: River name for floods; type of phenomenon for sediment disasters
   - name: admin_type
-    title: 河川の管理者
-    description: 国・都道府県
+    title:
+      ja: 河川の管理者
+      en: River administrator
+    description:
+      ja: 国・都道府県
+      en: National government or prefecture
   - name: scale
-    title: 想定の規模
-    description: 計画規模（L1）・想定最大規模（L2）
+    title:
+      ja: 想定の規模
+      en: Assumed scale
+    description:
+      ja: 計画規模（L1）・想定最大規模（L2）
+      en: Planned scale (L1), assumed maximum scale (L2)
     dimension: categorical
   - name: rank
-    title: 浸水ランク
-    description: 0.5m 未満・0.5m 以上 3m 未満など
+    title:
+      ja: 浸水ランク
+      en: Inundation rank
+    description:
+      ja: 0.5m 未満・0.5m 以上 3m 未満など
+      en: Under 0.5m, 0.5m or more and under 3m, etc.
     dimension: categorical
   - name: rank_code
-    title: 浸水ランクのコード
+    title:
+      ja: 浸水ランクのコード
+      en: Inundation rank code
     dimension: categorical
   - name: rank_org
-    title: 浸水ランク（独自区分）
-    description: 都道府県が独自の区分で作ったときの浸水ランク
+    title:
+      ja: 浸水ランク（独自区分）
+      en: Inundation rank (original classification)
+    description:
+      ja: 都道府県が独自の区分で作ったときの浸水ランク
+      en: Inundation depth rank when the prefecture created it using its own classification
   - name: depth_m
-    title: 浸水深（m）
+    title:
+      ja: 浸水深（m）
+      en: Inundation depth (m)
   - name: duration_hours
-    title: 浸水継続時間（時間）
+    title:
+      ja: 浸水継続時間（時間）
+      en: Inundation duration (hours)
   - name: area_type
-    title: 土砂災害の区域
-    description: 土砂災害警戒区域・土砂災害特別警戒区域
+    title:
+      ja: 土砂災害の区域
+      en: Sediment disaster zone
+    description:
+      ja: 土砂災害警戒区域・土砂災害特別警戒区域
+      en: Sediment disaster warning areas and sediment disaster special warning areas
     dimension: categorical
