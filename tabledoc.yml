@@ -14,17 +14,29 @@ description:
     Source: "3D City Model (Project PLATEAU)" (Ministry of Land, Infrastructure, Transport and Tourism and each local government). The page URL of each municipality is in buildings.source_files. Processed by Queria.
 image: cover.png
 topics:
-  - PLATEAU
-  - 3D都市モデル
-  - 建物
-  - 建築物
-  - 高さ
-  - 階数
-  - 用途
-  - 浸水深
-  - 洪水
-  - CityGML
-  - 国土交通省
+  ja:
+    - PLATEAU
+    - 3D都市モデル
+    - 建物
+    - 建築物
+    - 高さ
+    - 階数
+    - 用途
+    - 浸水深
+    - 洪水
+    - CityGML
+    - 国土交通省
+  en:
+    - PLATEAU
+    - 3D city models
+    - buildings
+    - height
+    - number of floors
+    - building use
+    - inundation depth
+    - river flooding
+    - CityGML
+    - Ministry of Land, Infrastructure, Transport and Tourism
 language: ja
 licenses:
   - CC-BY-4.0
